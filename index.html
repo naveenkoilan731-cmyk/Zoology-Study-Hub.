@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoology Study Hub • National College (Autonomous), Trichy</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =====================================================================
+       CUSTOM BACKGROUND: Soft Blue & Yellow Radial Glow + Paw & Leaf Pattern
+       ===================================================================== */
+    body {
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+    }
+
+    /* Soft blue & warm yellow radial glow gradients at the top */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 42% at 15% -5%, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% -8%, rgba(250, 204, 21, 0.24), transparent 70%);
+    }
+
+    html.dark body::after {
+      background:
+        radial-gradient(ellipse 65% 42% at 15% -5%, rgba(59, 130, 246, 0.22), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 85% -8%, rgba(234, 179, 8, 0.14), transparent 70%);
+    }
+
+    /* Repeating faint SVG pattern of paw prints and leaves */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%230f172a' fill-rule='evenodd'%3E%3Ccircle cx='28' cy='34' r='6.5'/%3E%3Ccircle cx='18' cy='24' r='3'/%3E%3Ccircle cx='25' cy='19' r='3'/%3E%3Ccircle cx='33' cy='20' r='3'/%3E%3Ccircle cx='39' cy='26' r='3'/%3E%3Cpath d='M88 22c11 0 16 10 14 21-10 3-20-2-21-13 0-5 3-8 7-8z' opacity='0.85'/%3E%3Cpath d='M81 43c6-5 11-11 16-16' stroke='%23f8fafc' stroke-width='1.5' fill='none'/%3E%3Cpath d='M25 84c10-2 17 5 18 16-10 4-19 0-22-9-1-4 0-6 4-7z' opacity='0.75'/%3E%3Ccircle cx='88' cy='90' r='6'/%3E%3Ccircle cx='79' cy='80' r='2.8'/%3E%3Ccircle cx='86' cy='76' r='2.8'/%3E%3Ccircle cx='93' cy='77' r='2.8'/%3E%3Ccircle cx='99' cy='83' r='2.8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 130px 130px;
+    }
+
+    html.dark body::before {
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23f8fafc' fill-rule='evenodd'%3E%3Ccircle cx='28' cy='34' r='6.5'/%3E%3Ccircle cx='18' cy='24' r='3'/%3E%3Ccircle cx='25' cy='19' r='3'/%3E%3Ccircle cx='33' cy='20' r='3'/%3E%3Ccircle cx='39' cy='26' r='3'/%3E%3Cpath d='M88 22c11 0 16 10 14 21-10 3-20-2-21-13 0-5 3-8 7-8z' opacity='0.85'/%3E%3Cpath d='M81 43c6-5 11-11 16-16' stroke='%230b1120' stroke-width='1.5' fill='none'/%3E%3Cpath d='M25 84c10-2 17 5 18 16-10 4-19 0-22-9-1-4 0-6 4-7z' opacity='0.75'/%3E%3Ccircle cx='88' cy='90' r='6'/%3E%3Ccircle cx='79' cy='80' r='2.8'/%3E%3Ccircle cx='86' cy='76' r='2.8'/%3E%3Ccircle cx='93' cy='77' r='2.8'/%3E%3Ccircle cx='99' cy='83' r='2.8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 3D Flip Card Utility for Flashcards */
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* Smooth accordion transition */
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease;
+    }
+    .accordion-card[data-open="true"] .accordion-body {
+      grid-template-rows: 1fr;
+    }
+    .accordion-body > div {
+      overflow: hidden;
+    }
+    .accordion-card[data-open="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle scrollbar hiding for horizontal pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- ==================== STICKY HEADER & 6 TABS ==================== -->
+    <header class="sticky top-0 z-30 pt-4 pb-3 backdrop-blur-md bg-slate-50/80 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800/70 -mx-4 px-4 sm:-mx-6 sm:px-6">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Department Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-blue-600/20 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/>
+              <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display font-extrabold text-base sm:text-xl leading-tight tracking-tight truncate">Zoology Study Hub</h1>
+            <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 truncate">PG &amp; Research Dept. of Zoology • National College (Autonomous), Tiruchirappalli</p>
+          </div>
+        </div>
+
+        <!-- Header Actions: Admin Panel + Theme Toggle -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openAdminBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/40 dark:hover:bg-amber-900/70 text-amber-900 dark:text-amber-300 border border-amber-300/70 dark:border-amber-700/70 text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>🔐</span><span class="hidden sm:inline">Admin Panel</span>
+          </button>
+
+          <button id="themeToggle" type="button" aria-label="Toggle light and dark mode"
+            class="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-300 shadow-sm hover:scale-105 active:scale-95 transition">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Responsive Navigation Tabs -->
+      <nav class="flex gap-2 mt-3.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Study Hub Sections">
+        <button type="button" data-tab="notices" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📋</span> Notice Board &amp; Timetable
+        </button>
+        <button type="button" data-tab="syllabus" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📖</span> Full Syllabus
+        </button>
+        <button type="button" data-tab="notes" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📚</span> Notes
+        </button>
+        <button type="button" data-tab="papers" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>📄</span> Past Papers
+        </button>
+        <button type="button" data-tab="practice" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>✨</span> AI Practice Studio
+        </button>
+        <button type="button" data-tab="faculty" class="tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
+          <span>👨‍🏫</span> Faculty
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="mt-6 space-y-6">
+
+      <!-- ==================== TAB 1: NOTICE BOARD & TIMETABLE ==================== -->
+      <section id="tab-notices" class="tab-panel space-y-6">
+        <!-- Prominent Working Day Circular Banner -->
+        <div id="workingDayBanner"></div>
+
+        <!-- Live Countdown Cards -->
+        <div>
+          <h2 class="font-display font-bold text-lg mb-3 flex items-center gap-2">
+            <span>⏳</span> Key Dates &amp; Live Countdowns
+          </h2>
+          <div id="examGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Department Announcements -->
+        <div>
+          <h2 class="font-display font-bold text-lg mb-3 flex items-center gap-2">
+            <span>📢</span> Department Announcements (Even Sem 2026–2027)
+          </h2>
+          <div id="noticeList" class="space-y-3"></div>
+        </div>
+
+        <!-- Even Semester Timetable -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h2 class="font-display font-bold text-lg flex items-center gap-2">
+                <span>🗓️</span> Even Semester Timetable (2026–2027)
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">6 Day Orders × 5 Hours • Highlights active Day Order set in Admin Panel</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="classSelector" aria-label="Select Class"
+                class="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="III Major">III Major</option>
+                <option value="II Major">II Major</option>
+                <option value="II Allied">II Allied</option>
+                <option value="I Major">I Major</option>
+              </select>
+              <select id="dayOrderSelector" aria-label="Highlight Day Order"
+                class="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="1">Highlight: Day 1</option>
+                <option value="2">Highlight: Day 2</option>
+                <option value="3">Highlight: Day 3</option>
+                <option value="4">Highlight: Day 4</option>
+                <option value="5">Highlight: Day 5</option>
+                <option value="6">Highlight: Day 6</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                    <th class="py-3 px-4 font-semibold">Day Order</th>
+                    <th class="py-3 px-4 font-semibold">1st Hour</th>
+                    <th class="py-3 px-4 font-semibold">2nd Hour</th>
+                    <th class="py-3 px-4 font-semibold">3rd Hour</th>
+                    <th class="py-3 px-4 font-semibold">4th Hour</th>
+                    <th class="py-3 px-4 font-semibold">5th Hour</th>
+                  </tr>
+                </thead>
+                <tbody id="timetableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-sm"></tbody>
+              </table>
+            </div>
+            <!-- Faculty Legend -->
+            <div class="px-4 py-3 bg-slate-50/90 dark:bg-slate-800/50 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+              <span class="font-bold text-slate-800 dark:text-slate-100">Faculty Legend:</span>
+              <span><strong>VG</strong> = Dr. V. Gokula</span>
+              <span><strong>DK</strong> = Dr. D. Kandasami</span>
+              <span><strong>AS</strong> = Dr. A. Stalin</span>
+              <span><strong>DG</strong> = Dr. D. Gayathri</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: FULL SYLLABUS ==================== -->
+      <section id="tab-syllabus" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">B.Sc. Zoology Syllabus — Even Semester (2026–2027)</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">2025 Revised Syllabus (I &amp; II Year) &amp; 2022 Revised Syllabus (III Year) — Core, Practical, SBE, NME &amp; Electives.</p>
+          </div>
+          <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition shrink-0">
+            <span>Official NCT Zoology Page</span> <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Active Even Semester Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-blue-600 to-teal-600 text-white p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <span class="text-2xl leading-none">🎓</span>
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-100">Active Academic Term</div>
+              <h3 class="font-display font-bold text-base sm:text-lg">Current: Even Semester (2026–2027) — Sem II &middot; Sem IV &middot; Sem VI</h3>
+              <p class="text-xs sm:text-sm text-blue-50 mt-0.5">Showing End-Semester exam syllabus for I Year (Sem II - 2025), II Year (Sem IV - 2025), and III Year (Sem VI - 2022).</p>
+            </div>
+          </div>
+          <button id="toggleOddSemBtn" type="button" aria-pressed="false"
+            class="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs font-semibold transition whitespace-nowrap">
+            <span id="toggleOddSemDot" class="w-2.5 h-2.5 rounded-full bg-white/40 transition"></span>
+            <span id="toggleOddSemLabel">Show Odd Semesters (I, III, V)</span>
+          </button>
+        </div>
+
+        <!-- Semester Filter Chips -->
+        <div id="syllabusYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Syllabus Cards -->
+        <div id="syllabusList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 3: NOTES ==================== -->
+      <section id="tab-notes" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">Study Notes</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Filter by Year or Subject, expand cards to read, and add your own notes (saved locally).</p>
+          </div>
+          <button id="openNoteModalBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>＋</span> Add Note
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <div id="notesYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="notesFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="notesList" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== TAB 4: PAST PAPERS ==================== -->
+      <section id="tab-papers" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">Past Papers &amp; Official Links</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Filter by Year and Subject, or add your own PDF links.</p>
+          </div>
+          <button id="openPaperModalBtn" type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition active:scale-95">
+            <span>＋</span> Add Past Paper
+          </button>
+        </div>
+
+        <!-- Official NCT Quick Links -->
+        <div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="font-display font-bold text-xs uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">🏛️ Official National College, Trichy Resources</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/70 hover:bg-blue-600 hover:text-white text-sm font-semibold transition">
+              <span>Dept. of Zoology</span> <span>↗</span>
+            </a>
+            <a href="https://www.nct.ac.in/general-instruction.php" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/70 hover:bg-amber-500 hover:text-white text-sm font-semibold transition">
+              <span>Academic Circulars</span> <span>↗</span>
+            </a>
+            <a href="https://www.nct.ac.in/" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/70 hover:bg-teal-600 hover:text-white text-sm font-semibold transition">
+              <span>College Homepage</span> <span>↗</span>
+            </a>
+            <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+              class="flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-900 hover:text-white text-sm font-semibold transition">
+              <span>Syllabus Archive</span> <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div id="papersYearBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="papersFilterBar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="papersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 5: AI PRACTICE STUDIO ==================== -->
+      <section id="tab-practice" class="tab-panel hidden space-y-6">
+        <div class="rounded-3xl bg-white/95 dark:bg-slate-900/90 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-xl flex items-center gap-2"><span>✨</span> AI Practice Studio</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">Built-in offline Flashcards &amp; MCQs + optional Gemini AI Question Generator.</p>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800 self-start">
+              <button id="modeFlashcardsBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">Flashcards</button>
+              <button id="modeQuizBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">MCQ Quiz</button>
+            </div>
+          </div>
+
+          <!-- Generator Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+            <select id="aiSubjectSelect" aria-label="Select Subject"
+              class="sm:col-span-4 px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+            <input id="aiTopicInput" type="text" placeholder="Custom topic (e.g., Aortic arches, Lac operon)"
+              class="sm:col-span-5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button id="genQuizBtn" type="button"
+              class="sm:col-span-3 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition active:scale-95 disabled:opacity-60">
+              <span>⚡</span> Generate Quiz
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <span id="aiStatus" class="font-semibold text-blue-600 dark:text-blue-400"></span>
+            <details class="cursor-pointer">
+              <summary class="font-semibold hover:text-blue-600">Optional: Enter Gemini API Key</summary>
+              <div class="mt-2 flex gap-2">
+                <input id="geminiKeyInput" type="password" placeholder="Paste Gemini API key (optional)"
+                  class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-xs w-60" />
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Flashcards View -->
+        <div id="flashcardsView" class="space-y-4">
+          <div class="perspective-1000 max-w-xl mx-auto">
+            <div id="flashcardInner" class="relative w-full h-64 sm:h-72 transition-transform duration-500 transform-style-3d cursor-pointer" title="Tap to flip card">
+              <div class="absolute inset-0 backface-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <span id="fcSubjectBadge" class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 mb-4"></span>
+                <p id="fcFront" class="font-display font-bold text-lg sm:text-2xl leading-snug"></p>
+                <span class="mt-6 text-xs text-slate-400">Tap card to reveal answer</span>
+              </div>
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-br from-blue-600 to-teal-600 text-white shadow-lg p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/20 mb-4">Answer</span>
+                <p id="fcBack" class="text-base sm:text-lg leading-relaxed font-medium"></p>
+                <span class="mt-6 text-xs text-white/75">Tap card to flip back</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-4">
+            <button id="prevCardBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">← Previous</button>
+            <span id="cardCounter" class="text-sm font-semibold text-slate-600 dark:text-slate-300 min-w-[60px] text-center">1 / 3</span>
+            <button id="nextCardBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition">Next →</button>
+          </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quizView" class="hidden max-w-2xl mx-auto">
+          <div class="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span id="quizProgress">Question 1 of 3</span>
+              <div class="flex items-center gap-3">
+                <span id="quizScoreLive" class="text-teal-600 dark:text-teal-400">Score: 0</span>
+                <button id="resetQuizBtn" type="button" class="text-blue-600 dark:text-blue-400 hover:underline">Reset</button>
+              </div>
+            </div>
+            <div id="quizContent" class="space-y-4">
+              <h3 id="quizQuestion" class="font-display font-bold text-lg sm:text-xl leading-snug"></h3>
+              <div id="quizOptions" class="space-y-2.5"></div>
+              <p id="quizFeedback" class="hidden text-sm font-medium rounded-xl p-3"></p>
+              <div class="pt-2 flex justify-end">
+                <button id="nextQuizBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">Next Question →</button>
+              </div>
+            </div>
+            <div id="quizSummary" class="hidden text-center py-6 space-y-4">
+              <div class="text-4xl">🎉</div>
+              <h3 class="font-display font-bold text-2xl">Quiz Complete!</h3>
+              <p id="quizFinalText" class="text-slate-600 dark:text-slate-300"></p>
+              <button id="retryQuizBtn" type="button" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition">Retry Quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: FACULTY ==================== -->
+      <section id="tab-faculty" class="tab-panel hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-xl">Department Faculty Directory</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">PG &amp; Research Department of Zoology • National College (Autonomous), Tiruchirappalli</p>
+          </div>
+          <a href="https://www.nct.ac.in/zoology.php" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/90 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold shadow-sm hover:border-blue-500 transition shrink-0">
+            <span>Official Directory (nct.ac.in)</span> <span>↗</span>
+          </a>
+        </div>
+
+        <div id="facultyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-slate-200/70 dark:border-slate-800/70 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      PG &amp; Research Department of Zoology • National College (Autonomous), Tiruchirappalli • Free Web App &amp; Desktop Website
+    </footer>
+  </div>
+
+  <!-- ==================== MODAL: ADD NOTE ==================== -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Add Study Note</h3>
+        <button id="closeNoteModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <form id="addNoteForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Topic Title</label>
+          <input id="noteTitleInput" required type="text" placeholder="e.g., Canal Systems in Sponges"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Year</label>
+            <select id="noteYearInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Subject</label>
+            <select id="noteSubjectInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Study Notes</label>
+          <textarea id="noteContentInput" required rows="4" placeholder="Write key points, definitions, or exam bullets..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelNoteBtn" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD PAST PAPER ==================== -->
+  <div id="paperModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">Add Past Question Paper</h3>
+        <button id="closePaperModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+      <form id="addPaperForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Paper Title</label>
+          <input id="paperTitleInput" required type="text" placeholder="e.g., Chordata End-Semester Question Paper"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Year</label>
+            <select id="paperYearSelect" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Subject</label>
+            <select id="paperSubjectInput" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Exam Year</label>
+            <input id="paperYearInput" required type="text" value="2026"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">PDF Link (URL)</label>
+          <input id="paperUrlInput" required type="url" placeholder="https://drive.google.com/..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelPaperBtn" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Save Paper</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN PANEL ==================== -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl flex items-center gap-2"><span>🔐</span> Department Admin Panel</h3>
+        <button id="closeAdminModal" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">✕</button>
+      </div>
+
+      <!-- Locked PIN Screen -->
+      <div id="adminLockScreen" class="space-y-4 py-4">
+        <p class="text-sm text-slate-600 dark:text-slate-300">Enter the Admin PIN to manage Notices, Working Day Order Override, and Faculty Profiles.</p>
+        <form id="adminPinForm" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="adminPinInput" type="password" required placeholder="Enter Admin PIN"
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold shadow-sm transition">Unlock</button>
+        </form>
+        <p id="adminPinError" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400">Incorrect PIN. Please try again.</p>
+      </div>
+
+      <!-- Unlocked Admin Controls -->
+      <div id="adminControls" class="hidden space-y-6">
+        <!-- 1. Working Day & Day Order Override -->
+        <div class="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-3">
+          <h4 class="font-display font-bold text-sm text-blue-800 dark:text-blue-300">🗓️ Working Day Circular &amp; Day Order Override</h4>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <label class="flex items-center gap-2.5 text-sm font-medium cursor-pointer">
+              <input id="adminTomorrowToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+              <span>Tomorrow (Sat, Dec 19, 2026) is a Working Day</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Active Day Order:</span>
+              <select id="adminDayOrderSelect" class="px-3 py-1.5 rounded-xl border border-blue-300 dark:border-blue-700 bg-white dark:bg-slate-900 text-sm font-semibold">
+                <option value="1">Day 1</option>
+                <option value="2">Day 2</option>
+                <option value="3">Day 3</option>
+                <option value="4">Day 4</option>
+                <option value="5">Day 5</option>
+                <option value="6">Day 6</option>
+              </select>
+            </div>
+          </div>
+          <button id="saveWorkingDayBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Apply Override</button>
+        </div>
+
+        <!-- 2. Post Notice -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+          <h4 class="font-display font-bold text-sm">📢 Post New Notice / Announcement</h4>
+          <form id="adminNoticeForm" class="space-y-2.5">
+            <input id="anTitle" required type="text" placeholder="Notice title"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="anDate" required type="text" placeholder="Date (e.g., 19/12/2026)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <select id="anTag" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm">
+                <option value="Circular">Circular</option>
+                <option value="Trip">Trip</option>
+                <option value="Lab">Lab</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Exam">Exam</option>
+              </select>
+            </div>
+            <textarea id="anBody" required rows="2" placeholder="Notice details..."
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm"></textarea>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold">Publish Notice</button>
+          </form>
+          <div id="adminNoticesList" class="space-y-2 pt-2 max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <!-- 3. Manage Faculty -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
+          <h4 class="font-display font-bold text-sm">👨‍🏫 Add / Edit Faculty Member</h4>
+          <form id="adminFacultyForm" class="space-y-2.5">
+            <input id="afId" type="hidden" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="afName" required type="text" placeholder="Full Name (e.g., Dr. R. Kumar)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input id="afRole" required type="text" placeholder="Role (e.g., Assistant Professor)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <input id="afQual" required type="text" placeholder="Qualifications (e.g., M.Sc., Ph.D.)"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="afPhone" type="text" placeholder="Phone (optional)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input id="afEmail" type="email" placeholder="Email (optional)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="afPhotoUrl" type="url" placeholder="Photo URL (optional)"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" />
+              <input id="afPhotoFile" type="file" accept="image/*"
+                class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" id="afSubmitBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Save Faculty</button>
+              <button type="button" id="afResetBtn" class="hidden px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel Edit</button>
+            </div>
+          </form>
+          <div id="adminFacultyList" class="space-y-2 pt-2 max-h-48 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button id="adminLockBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Lock Panel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Box -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-semibold shadow-lg"></div>
+
+  <script>
+    /* =========================================================================
+       ADMIN CONFIGURATION & FIREBASE SYNC GUIDE
+       -------------------------------------------------------------------------
+       Change ADMIN_PIN below to update the Admin Panel password.
+       ========================================================================= */
+    const ADMIN_PIN = "nctzoo2026";
+
+    const STORAGE_KEYS = {
+      theme: "nct_zoo_theme_v1",
+      notices: "nct_zoo_notices_v1",
+      notes: "nct_zoo_notes_v1",
+      papers: "nct_zoo_papers_v1",
+      faculty: "nct_zoo_faculty_v1",
+      settings: "nct_zoo_settings_v1"
+    };
+
+    const years = ["I Year", "II Year", "III Year"];
+    const subjects = [
+      "Invertebrata",
+      "Chordata",
+      "Cell & Molecular Biology",
+      "Physiology & Biochemistry",
+      "Developmental Biology",
+      "Microbiology & Immunology",
+      "Genetics & Evolution",
+      "Environmental Biology & Management",
+      "Biophysics & Biostatistics",
+      "Economic Entomology",
+      "Aquaculture",
+      "Nanobiology & Wildlife Biology",
+      "SBE / NME / Allied"
+    ];
+
+    /* ==================== DEFAULT DATA ==================== */
+    const countdownEvents = [
+      { title: "Kodaikanal IV Trip", date: "2027-01-06", subtitle: "Fee: ₹3,000 cash • Dept. Trip" },
+      { title: "Record Submission", date: "2027-01-30", subtitle: "Signed Practical Records" },
+      { title: "First Assignment (CIA I)", date: "2027-01-20", subtitle: "Tentative • Jan 2027" },
+      { title: "First Internal Test (CIA I)", date: "2027-02-15", subtitle: "Tentative • Feb 2027" },
+      { title: "End-Semester Exams", date: "2027-04-15", subtitle: "Tentative • Apr 2027" }
+    ];
+
+    const defaultNotices = [
+      {
+        id: "nt1",
+        title: "Working Day Circular — Saturday, Dec 19, 2026",
+        date: "18/12/2026",
+        tag: "Circular",
+        body: "Tomorrow, Saturday (19/12/2026), is declared a Working Day for all I, II & III Year Zoology classes as per the college circular. Please check the active Day Order highlighted in the timetable below."
+      },
+      {
+        id: "nt2",
+        title: "Department IV Trip to Kodaikanal",
+        date: "06/01/2027",
+        tag: "Trip",
+        body: "Industrial Visit (IV) trip to Kodaikanal is scheduled on 06/01/2027. Amount: ₹3,000 per student. Please bring cash as soon as possible."
+      },
+      {
+        id: "nt3",
+        title: "Practical Record Submission",
+        date: "30/01/2027",
+        tag: "Lab",
+        body: "All I, II & III Year students must submit their completed and signed practical records on or before 30/01/2027."
+      },
+      {
+        id: "nt4",
+        title: "First Assignment (CIA I Assignment)",
+        date: "Jan 2027 (Tentative)",
+        tag: "Assignment",
+        body: "First Assignment for Even Semester 2026–2027 is tentatively scheduled for January 2027. Submit directly to respective faculty."
+      },
+      {
+        id: "nt5",
+        title: "First Internal Test (CIA I)",
+        date: "Feb 2027 (Tentative)",
+        tag: "Exam",
+        body: "First Internal Test (CIA I) for Even Semester 2026–2027 is tentatively scheduled for February 2027."
+      },
+      {
+        id: "nt6",
+        title: "End-Semester Examinations",
+        date: "Apr 2027 (Tentative)",
+        tag: "Exam",
+        body: "Even Semester End-Semester Examinations are tentatively scheduled for April 2027. Follow official nct.ac.in circulars for exact dates."
+      }
+    ];
+
+    const timetables = {
+      "III Major": [
+        { day: "1", slots: ["VG", "DG", "AS", "DK", "VG"] },
+        { day: "2", slots: ["VG", "VG", "DK", "DG", "AS"] },
+        { day: "3", slots: ["DK", "AS", "DK", "VG", "DG"] },
+        { day: "4", slots: ["VG", "AS", "AS", "VG", "VG-GEN"] },
+        { day: "5", slots: ["DG", "VG", "VG", "AS", "VG"] },
+        { day: "6", slots: ["DG", "DK", "DK", "VG", "DG"] }
+      ],
+      "II Major": [
+        { day: "1", slots: ["AS", "ENG", "TAM", "BOT", "BOT"] },
+        { day: "2", slots: ["AS", "AS", "AS", "TAM", "ENG"] },
+        { day: "3", slots: ["TAM", "BOT", "ENG", "DG-NME", "AS-VAL"] },
+        { day: "4", slots: ["BOT-PRAC", "BOT-PRAC", "BOT-PRAC", "ENG", "TAM"] },
+        { day: "5", slots: ["AS", "BOT", "BOT", "TAM", "ENG"] },
+        { day: "6", slots: ["ENG", "AS", "DG-NME", "TAM", "AS-VAL"] }
+      ],
+      "II Allied": [
+        { day: "1", slots: ["-", "-", "-", "DG", "DG"] },
+        { day: "2", slots: ["-", "-", "-", "-", "-"] },
+        { day: "3", slots: ["-", "DG", "-", "-", "-"] },
+        { day: "4", slots: ["DG", "DG", "DG", "-", "-"] },
+        { day: "5", slots: ["-", "DG", "DG", "-", "-"] },
+        { day: "6", slots: ["-", "-", "-", "-", "-"] }
+      ],
+      "I Major": [
+        { day: "1", slots: ["DK", "AS", "DK", "ENG", "TAM"] },
+        { day: "2", slots: ["TAM", "DK", "ENG", "CHE", "DK-SBE"] },
+        { day: "3", slots: ["CHE-PRAC", "CHE-PRAC", "CHE-PRAC", "TAM", "ENG"] },
+        { day: "4", slots: ["ENG", "TAM", "DK", "DK", "CHE"] },
+        { day: "5", slots: ["DK", "ENG", "DK", "CHE", "TAM"] },
+        { day: "6", slots: ["DK-SBE", "CHE", "TAM", "ENG", "CHE"] }
+      ]
+    };
+
+    /* ==================== UPDATED OFFICIAL SYLLABUS (2025 I & II YR + 2022 III YR) ==================== */
+    const syllabusData = [
+      // ==================== SEMESTER II (EVEN - ACTIVE, 2025 REVISED) ====================
+      {
+        year: "I Year", semester: "Sem II", parity: "even",
+        subject: "Faunal Diversity – Chordates (U25ZY3)", type: "Core Course III",
+        units: [
+          "Unit I: Prochordata — Classification; Amphioxus (Branchiostoma lanceolatus); origin of chordates; affinities of hemichordates.",
+          "Unit II: Pisces — Classification; Shark (Scoliodon sorrakowah); economic importance; deep-sea fish adaptations.",
+          "Unit III: Amphibia and Reptilia — Classification; Frog (Rana hexadactyla); parental care in amphibians; evolutionary trends in reptiles.",
+          "Unit IV: Aves — Classification; Pigeon (Columba livia); migration in birds; origin of birds.",
+          "Unit V: Mammalia — Classification; Rabbit (Oryctolagus cuniculus); metatherian features; origin of mammals."
+        ]
+      },
+      {
+        year: "I Year", semester: "Sem II", parity: "even",
+        subject: "Major Practical I – Faunal Diversity (U25ZY2P)", type: "Core Course II (Practical)",
+        units: [
+          "Dissections: Earthworm (nervous system); Fish/Frog/Chicken (virtual mode).",
+          "Mountings: Earthworm setae, prawn appendages, insect mouthparts, fish scales (placoid, cycloid, ctenoid).",
+          "Spotters & Field Work: Protozoa to Mammalia specimens, mammalian dentition, campus biodiversity documentation."
+        ]
+      },
+      {
+        year: "I Year", semester: "Sem II", parity: "even",
+        subject: "Apiculture, Sericulture and Lacculture (U25ZYSBE1)", type: "Skill Based Elective I",
+        units: [
+          "Units I–II: Apiculture — Scope, history, honey bee species/castes, beekeeping tools, colony multiplication.",
+          "Units III–IV: Sericulture — Silkworm types, Bombyx mori life cycle, silk reeling technology, entrepreneurship.",
+          "Unit V: Lacculture — Life cycle, host plants (Palash, Kusum, Ber), cultivation practices, harvesting, byproducts."
+        ]
+      },
+      {
+        year: "I Year", semester: "Sem II", parity: "even",
+        subject: "Allied & Language Courses (Sem II)", type: "Allied / Other",
+        units: [
+          "Language (Tamil/Hindi/Sanskrit), English II, Allied Chemistry III, Allied Chemistry Practical."
+        ]
+      },
+
+      // ==================== SEMESTER IV (EVEN - ACTIVE, 2025 REVISED) ====================
+      {
+        year: "II Year", semester: "Sem IV", parity: "even",
+        subject: "Physiology and Biochemistry (U25ZY6)", type: "Core Course VI",
+        units: [
+          "Unit I: Nutrition, Digestion, Respiration & Circulation — Types of nutrition, human digestion/absorption, O2/CO2 transport, blood & heartbeat conduction.",
+          "Unit II: Nerve and Endocrine Physiology — Neuron types, impulse & synaptic transmission, reflex action, human endocrine glands, hormone action.",
+          "Unit III: Muscle Physiology & Excretion — Muscle types & contraction, nitrogenous wastes, mammalian kidney & urine formation.",
+          "Unit IV: Biomolecules and Metabolism — Carbohydrates, proteins, lipids; glycolysis, Krebs cycle, ETC, deamination, ornithine cycle, beta-oxidation.",
+          "Unit V: Enzymes and Vitamins — Classification, mode of action, vitamins, deficiency diseases, balanced diet."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem IV", parity: "even",
+        subject: "Major Practical II – Molecular Biology & Biochemistry (U25ZY5P)", type: "Core Course V (Practical)",
+        units: [
+          "Molecular Biology: Molarity/normality/percentage solutions, buccal epithelium mount, microscopy & biotech spotters.",
+          "Physiology: RBC & WBC enumeration, qualitative tests for ammonia/urea/uric acid, hemoglobinometer & sphygmomanometer.",
+          "Biochemistry: Qualitative tests for proteins/carbohydrates/lipids, pH measurement, hemoglobin estimation; SEM/HPLC/AAS demos."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem IV", parity: "even",
+        subject: "Transmissible Diseases (U25NMZY1)", type: "Non-Major Elective I",
+        units: [
+          "Non-Major Elective course covering causative agents, transmission, prevention & control of transmissible diseases."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem IV", parity: "even",
+        subject: "Allied & Language Courses (Sem IV)", type: "Allied / Other",
+        units: [
+          "Language, English IV, Second Allied Course III (Entrepreneurial Zoology), Second Allied Practical, Value Education."
+        ]
+      },
+
+      // ==================== SEMESTER VI (EVEN - ACTIVE, 2022 REVISED) ====================
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Genetics and Evolution (U22ZY13)", type: "Core Course XI",
+        units: [
+          "2022 Revised Syllabus — Core Course XI (U22ZY13)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Environmental Biology and Management (U22ZY14)", type: "Core Course XII",
+        units: [
+          "2022 Revised Syllabus — Core Course XII (U22ZY14)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Biophysics and Biostatistics (U22ZY15)", type: "Core Course XIII",
+        units: [
+          "2022 Revised Syllabus — Core Course XIII (U22ZY15)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Nanobiology and Wildlife Biology (U22ZY16E)", type: "Major Based Elective III",
+        units: [
+          "2022 Revised Syllabus — Major Based Elective III (U22ZY16E)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Major Practical III & IV (U22ZY11P / U22ZY12P)", type: "Core Practicals",
+        units: [
+          "Major Practical III (U22ZY11P): Developmental Biology, Microbiology & Immunology.",
+          "Major Practical IV (U22ZY12P): Genetics & Evolution, Environmental Biology & Management, Biophysics & Biostatistics."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem VI", parity: "even",
+        subject: "Gender Studies & Extension Activities", type: "Mandatory / Extension",
+        units: [
+          "Gender Studies (U22GS), Extension Activities (NSS / NCC / YRC)."
+        ]
+      },
+
+      // ==================== SEMESTER I (ODD - REFERENCE, 2025 REVISED) ====================
+      {
+        year: "I Year", semester: "Sem I", parity: "odd",
+        subject: "Faunal Diversity – Invertebrates (U25ZY1)", type: "Core Course I",
+        units: [
+          "Unit I: Animal Kingdom and Protozoa — Outline classification; Paramecium caudatum; locomotion & economic importance.",
+          "Unit II: Porifera and Coelenterata — Classification; Obelia longissima; reproduction in sponges; nematocysts.",
+          "Unit III: Platyhelminthes and Aschelminthes — Classification; Taenia solium; parasites of domestic animals; parasitic adaptations.",
+          "Unit IV: Annelida and Arthropoda — Classification; Penaeus monodon; coelom in annelids; crustacean parasites.",
+          "Unit V: Mollusca and Echinodermata — Classification; Pila globosa; economic importance of molluscs; pedicellariae."
+        ]
+      },
+      {
+        year: "I Year", semester: "Sem I", parity: "odd",
+        subject: "Major Practical I – Faunal Diversity (U25ZY2P)", type: "Core Course II (Practical)",
+        units: [
+          "Faunal Diversity practical lab sessions (examined in Semester II)."
+        ]
+      },
+      {
+        year: "I Year", semester: "Sem I", parity: "odd",
+        subject: "Allied & Language Courses (Sem I)", type: "Allied / Other",
+        units: [
+          "Language, English I, Allied Chemistry I, Allied Chemistry Practical, Environmental Studies."
+        ]
+      },
+
+      // ==================== SEMESTER III (ODD - REFERENCE, 2025 REVISED) ====================
+      {
+        year: "II Year", semester: "Sem III", parity: "odd",
+        subject: "Cell and Molecular Biology (U25ZY4)", type: "Core Course IV",
+        units: [
+          "Unit I: Cell Structure and Membranes — Prokaryotes & eukaryotes, plasma membrane (fluid mosaic model), endoplasmic reticulum.",
+          "Unit II: Cell Organelles — Golgi complex, lysosomes, mitochondria.",
+          "Unit III: Genetic Machinery — Ribosomes, nucleus, chromosomes, RNA types and functions.",
+          "Unit IV: DNA, Cell Division & Protein Synthesis — DNA structure/replication/repair, mitosis & meiosis, genetic code, protein synthesis.",
+          "Unit V: Gene Cloning & rDNA Technology — Vectors (pBR322, cosmids, SV40), gene libraries, Southern/Northern/Western blotting, RFLP, RAPD, AFLP, gene therapy."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem III", parity: "odd",
+        subject: "Pisciculture, Vermiculture and Poultry (U25ZYSBE2)", type: "Skill Based Elective II",
+        units: [
+          "Unit I: Pisciculture & Aquarium Management — Carps, ornamental fishes, fish diseases, aquarium setup.",
+          "Units II–IV: Vermiculture — Species (Lampito mauritii, Perionyx excavatus), culture methods, epigeic/endogeic/anecic, vermicomposting applications.",
+          "Unit V: Poultry Farming — Broilers vs. layers, housing systems, diseases (Ranikhet, Bird flu, Coccidiosis), waste management."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem III", parity: "odd",
+        subject: "Practical & Project (U25ZYSBE3P)", type: "Skill Based Elective III",
+        units: [
+          "Practical & Project covering Apiculture, Sericulture, Lacculture, Pisciculture, Vermiculture & Poultry."
+        ]
+      },
+      {
+        year: "II Year", semester: "Sem III", parity: "odd",
+        subject: "Major Practical II & Allied Courses (Sem III)", type: "Practical / Allied",
+        units: [
+          "Major Practical II – Molecular Biology and Biochemistry (U25ZY5P).",
+          "Language, English III, Second Allied Course I (for Botany students), Second Allied Practical."
+        ]
+      },
+
+      // ==================== SEMESTER V (ODD - REFERENCE, 2022 REVISED) ====================
+      {
+        year: "III Year", semester: "Sem V", parity: "odd",
+        subject: "Developmental Biology (U22ZY7)", type: "Core Course VII",
+        units: [
+          "2022 Revised Syllabus — Core Course VII (U22ZY7)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem V", parity: "odd",
+        subject: "Microbiology and Immunology (U22ZY8)", type: "Core Course VIII",
+        units: [
+          "2022 Revised Syllabus — Core Course VIII (U22ZY8)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem V", parity: "odd",
+        subject: "Economic Entomology (U22ZY9E)", type: "Major Based Elective I",
+        units: [
+          "2022 Revised Syllabus — Major Based Elective I (U22ZY9E)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem V", parity: "odd",
+        subject: "Aquaculture (U22ZY10E)", type: "Major Based Elective II",
+        units: [
+          "2022 Revised Syllabus — Major Based Elective II (U22ZY10E)."
+        ]
+      },
+      {
+        year: "III Year", semester: "Sem V", parity: "odd",
+        subject: "Practicals, NME & Soft Skills (Sem V)", type: "Practical / NME / Mandatory",
+        units: [
+          "Major Practical III – Developmental Biology, Microbiology & Immunology (U22ZY11P).",
+          "Major Practical IV – Genetics & Evolution, EBM, Biophysics & Biostatistics (U22ZY12P).",
+          "Vermiculture & Apiculture (U22ZYNME2), Soft Skills (U22SS)."
+        ]
+      }
+    ];
+
+    const defaultNotes = [
+      { id: "n1", year: "I Year", subject: "Invertebrata", title: "Symmetry & Coelom in Invertebrates", content: "• Asymmetry: Porifera\n• Radial: Cnidaria, adult Echinoderms\n• Bilateral: Platyhelminthes onwards\n• Acoelomate / Pseudocoelomate / Eucoelomate examples." },
+      { id: "n2", year: "I Year", subject: "Chordata", title: "Aortic Arches & Mammalian Dentition", content: "• Mammals: Heterodont, Diphyodont, Thecodont dentition.\n• Systemic arch: Left persists in mammals; Right persists in birds." },
+      { id: "n3", year: "II Year", subject: "Cell & Molecular Biology", title: "Fluid Mosaic Model & Mitochondria", content: "• Singer & Nicolson (1972): Phospholipid bilayer with integral/peripheral proteins.\n• Mitochondria: Cristae, circular DNA, 70S ribosomes, ATP synthesis." },
+      { id: "n4", year: "II Year", subject: "Physiology & Biochemistry", title: "Osmoregulation in Fishes", content: "• Freshwater fishes: Hyperosmotic, excrete dilute urine.\n• Marine teleosts: Hypoosmotic, drink seawater, excrete salts via gill chloride cells." },
+      { id: "n5", year: "III Year", subject: "Genetics & Evolution", title: "Hardy-Weinberg Equilibrium", content: "p² + 2pq + q² = 1\nAssumptions: No mutation, random mating, no gene flow, infinite population size, no natural selection." },
+      { id: "n6", year: "III Year", subject: "Economic Entomology", title: "Apiculture & Sericulture Basics", content: "• Apiculture: Apis cerana indica — honey, beeswax, pollination.\n• Sericulture: Bombyx mori rearing on mulberry leaves." }
+    ];
+
+    const defaultPapers = [
+      { id: "p1", year: "I Year", subject: "Invertebrata", examYear: "2025", title: "Faunal Diversity – Invertebrates (U25ZY1)", url: "https://www.nct.ac.in/zoology.php" },
+      { id: "p2", year: "I Year", subject: "Chordata", examYear: "2025", title: "Faunal Diversity – Chordates (U25ZY3)", url: "https://www.nct.ac.in/zoology.php" },
+      { id: "p3", year: "II Year", subject: "Cell & Molecular Biology", examYear: "2025", title: "Cell and Molecular Biology (U25ZY4)", url: "https://www.nct.ac.in/zoology.php" },
+      { id: "p4", year: "II Year", subject: "Physiology & Biochemistry", examYear: "2025", title: "Physiology and Biochemistry (U25ZY6)", url: "https://www.nct.ac.in/zoology.php" },
+      { id: "p5", year: "III Year", subject: "Genetics & Evolution", examYear: "2022", title: "Genetics and Evolution (U22ZY13)", url: "https://www.nct.ac.in/zoology.php" },
+      { id: "p6", year: "III Year", subject: "Microbiology & Immunology", examYear: "2022", title: "Microbiology and Immunology (U22ZY8)", url: "https://www.nct.ac.in/zoology.php" }
+    ];
+
+    const defaultFaculty = [
+      { id: "f1", name: "Dr. V. Gokula", role: "Associate Professor & Head (HOD)", qualifications: "M.Sc., M.Phil., M.Sc. (Geography), Ph.D.", phone: "9443578753", email: "gokulazoo@nct.ac.in", photo: "" },
+      { id: "f2", name: "Dr. D. Kandasami", role: "Faculty", qualifications: "M.Sc., M.Phil., B.Ed., Ph.D.", phone: "9655432446", email: "kandasamizoo@nct.ac.in", photo: "" },
+      { id: "f3", name: "Dr. A. Stalin", role: "Faculty", qualifications: "M.Sc., M.Phil., B.Ed., Ph.D.", phone: "9443883252", email: "stalinzoo@nct.ac.in", photo: "" },
+      { id: "f4", name: "Dr. D. Gayathri", role: "Assistant Professor", qualifications: "M.Sc., SET., Ph.D.", phone: "9941916639", email: "gayathridzoo@nct.ac.in", photo: "" },
+      { id: "f5", name: "Dr. S. Thangaraj", role: "Assistant Professor", qualifications: "M.Sc., M.Phil., Ph.D.", phone: "", email: "", photo: "" },
+      { id: "f6", name: "Dr. A. Krishnaveni", role: "Assistant Professor", qualifications: "M.Sc., M.Phil., Ph.D.", phone: "", email: "", photo: "" },
+      { id: "f7", name: "Dr. C. Sudha", role: "Faculty", qualifications: "M.Sc., M.Phil., B.Ed., Ph.D.", phone: "", email: "", photo: "" }
+    ];
+
+    const offlineFlashcards = [
+      { subject: "Invertebrata", q: "Which phylum exhibits the water vascular system?", a: "Echinodermata (e.g., Starfish / Asterias)." },
+      { subject: "Invertebrata", q: "What are the stinging cells of Cnidarians called?", a: "Cnidocytes containing nematocysts." },
+      { subject: "Chordata", q: "Which systemic arch persists in adult mammals?", a: "The left systemic arch." },
+      { subject: "Chordata", q: "What does 'thecodont' dentition mean?", a: "Teeth embedded in bony sockets." },
+      { subject: "Cell & Molecular Biology", q: "Who proposed the Fluid Mosaic Model?", a: "Singer and Nicolson (1972)." },
+      { subject: "Genetics & Evolution", q: "Formula for Hardy-Weinberg equilibrium?", a: "p² + 2pq + q² = 1" },
+      { subject: "Microbiology & Immunology", q: "Which immunoglobulin crosses the placenta?", a: "IgG." },
+      { subject: "Environmental Biology & Management", q: "Which ecological pyramid is always upright?", a: "Pyramid of Energy." }
+    ];
+
+    const offlineQuizzes = [
+      { subject: "Invertebrata", q: "Flame cells are the excretory organs of:", options: ["Annelida", "Platyhelminthes", "Arthropoda", "Mollusca"], answer: 1, exp: "Platyhelminthes use flame cells for excretion and osmoregulation." },
+      { subject: "Chordata", q: "Which systemic arch persists in birds?", options: ["Left only", "Right only", "Both", "None"], answer: 1, exp: "Birds retain only the right systemic arch; mammals retain the left." },
+      { subject: "Cell & Molecular Biology", q: "The Fluid Mosaic Model was proposed by:", options: ["Watson & Crick", "Singer & Nicolson", "Schleiden & Schwann", "Hooke"], answer: 1, exp: "Proposed by S.J. Singer and G.L. Nicolson in 1972." },
+      { subject: "Genetics & Evolution", q: "Haemophilia is inherited as:", options: ["Autosomal dominant", "X-linked recessive", "Y-linked", "Mitochondrial"], answer: 1, exp: "Haemophilia is an X-linked recessive bleeding disorder." },
+      { subject: "Economic Entomology", q: "Scientific name of the Indian mulberry silkworm:", options: ["Apis indica", "Bombyx mori", "Eisenia fetida", "Anopheles"], answer: 1, exp: "Bombyx mori is reared on mulberry leaves in sericulture." }
+    ];
+
+    /* ==================== STATE & STORAGE HELPERS ==================== */
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    let noticesData = loadFromStorage(STORAGE_KEYS.notices, defaultNotices);
+    let notesData = loadFromStorage(STORAGE_KEYS.notes, defaultNotes);
+    let papersData = loadFromStorage(STORAGE_KEYS.papers, defaultPapers);
+    let facultyData = loadFromStorage(STORAGE_KEYS.faculty, defaultFaculty);
+    let appSettings = loadFromStorage(STORAGE_KEYS.settings, {
+      tomorrowWorkingDay: true,
+      activeDayOrder: "1"
+    });
+
+    let selectedClass = "III Major";
+    let syllabusFilter = "All Even Semesters (II, IV, VI)";
+    let showOddSemesters = false;
+    let notesYear = "All";
+    let notesSubject = "All";
+    let papersYear = "All";
+    let papersSubject = "All";
+
+    let currentFlashcards = offlineFlashcards.slice();
+    let currentQuiz = offlineQuizzes.slice();
+    let cardIndex = 0;
+    let quizIndex = 0;
+    let quizScore = 0;
+    let adminUnlocked = false;
+    let uploadedPhotoBase64 = "";
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(function () {
+        el.classList.add("hidden");
+      }, 2800);
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "")
+        .replace(/Dr\./gi, "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      if (parts.length === 0) return "FZ";
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    /* ==================== THEME & TABS ==================== */
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+      });
+    }
+
+    function setTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(function (panel) {
+        panel.classList.add("hidden");
+      });
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-blue-600 text-white shadow-sm"
+          : "tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+      });
+    }
+
+    /* ==================== PILL FILTER HELPER ==================== */
+    function renderPills(containerId, items, activeValue, onSelect, useBlueActive) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(function (item) {
+        const active = item === activeValue;
+        const activeCls = useBlueActive
+          ? "bg-blue-600 text-white shadow-sm"
+          : "bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm";
+        return '<button type="button" data-val="' + escapeHtml(item) + '" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ' +
+          (active ? activeCls : "bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800") +
+          '">' + escapeHtml(item) + '</button>';
+      }).join("");
+
+      container.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          onSelect(btn.dataset.val);
+        });
+      });
+    }
+
+    /* ==================== TAB 1: NOTICE BOARD & TIMETABLE ==================== */
+    function renderNoticeBoard() {
+      const banner = document.getElementById("workingDayBanner");
+      if (appSettings.tomorrowWorkingDay) {
+        banner.innerHTML =
+          '<div class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="flex items-start gap-3">' +
+              '<span class="text-2xl leading-none">📣</span>' +
+              '<div>' +
+                '<div class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Important Circular</div>' +
+                '<h3 class="font-display font-bold text-base sm:text-lg">Tomorrow, Saturday, Dec 19, 2026 is a Working Day</h3>' +
+                '<p class="text-xs sm:text-sm text-amber-50 mt-0.5">Active Day Order: <strong>Day ' + escapeHtml(appSettings.activeDayOrder) + '</strong> (All I, II &amp; III Year classes follow this order)</p>' +
+              '</div>' +
+            '</div>' +
+            '<span class="self-start sm:self-center px-3 py-1 rounded-full bg-white/20 text-xs font-bold whitespace-nowrap">Day Order ' + escapeHtml(appSettings.activeDayOrder) + '</span>' +
+          '</div>';
+      } else {
+        banner.innerHTML =
+          '<div class="rounded-2xl bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 p-4 text-xs sm:text-sm font-medium flex items-center justify-between">' +
+            '<span>ℹ️ Active Day Order: <strong>Day ' + escapeHtml(appSettings.activeDayOrder) + '</strong> • Tomorrow (Sat, Dec 19, 2026) is currently marked as a Holiday.</span>' +
+          '</div>';
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      document.getElementById("examGrid").innerHTML = countdownEvents.map(function (ev) {
+        const target = new Date(ev.date + "T00:00:00");
+        const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+        const badgeText = diffDays > 0 ? diffDays + " days left" : diffDays === 0 ? "Today!" : "Completed";
+        const badgeCls = diffDays > 0
+          ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+          : diffDays === 0
+            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+            : "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400";
+        const formattedDate = target.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        return (
+          '<div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-center justify-between gap-3">' +
+            '<div>' +
+              '<span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">' + escapeHtml(ev.subtitle) + '</span>' +
+              '<h3 class="font-display font-bold text-base mt-0.5">' + escapeHtml(ev.title) + '</h3>' +
+              '<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">' + escapeHtml(formattedDate) + '</p>' +
+            '</div>' +
+            '<div class="px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm shrink-0 ' + badgeCls + '">' + escapeHtml(badgeText) + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      const tagColors = {
+        Circular: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
+        Trip: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        Lab: "bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300",
+        Assignment: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
+        Exam: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300"
+      };
+      document.getElementById("noticeList").innerHTML = noticesData.map(function (n) {
+        const waText = encodeURIComponent(
+          "*" + n.title + "*\nDate: " + n.date + "\n\n" + n.body + "\n\n— Zoology Study Hub, National College (Autonomous), Trichy"
+        );
+        return (
+          '<article class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+              '<span class="text-xs font-semibold px-2.5 py-1 rounded-full ' + (tagColors[n.tag] || "bg-slate-100 text-slate-700") + '">' + escapeHtml(n.tag) + '</span>' +
+              '<span class="text-xs text-slate-500 dark:text-slate-400 font-medium">' + escapeHtml(n.date) + '</span>' +
+            '</div>' +
+            '<h3 class="font-display font-bold text-base">' + escapeHtml(n.title) + '</h3>' +
+            '<p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + escapeHtml(n.body) + '</p>' +
+            '<div class="pt-1">' +
+              '<a href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener noreferrer" ' +
+                'class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-600 dark:hover:text-white border border-emerald-200/80 dark:border-emerald-800/80 text-xs font-semibold transition">' +
+                '<span>📲</span> Share to WhatsApp' +
+              '</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+
+      renderTimetable();
+    }
+
+    function renderTimetable() {
+      const selector = document.getElementById("dayOrderSelector");
+      selector.value = String(appSettings.activeDayOrder);
+
+      const rows = timetables[selectedClass] || [];
+      document.getElementById("timetableBody").innerHTML = rows.map(function (row) {
+        const isActive = String(row.day) === String(appSettings.activeDayOrder);
+        return (
+          '<tr class="' + (isActive ? "bg-blue-50/95 dark:bg-blue-950/60 font-semibold" : "hover:bg-slate-50/80 dark:hover:bg-slate-800/40") + ' transition">' +
+            '<td class="py-3.5 px-4 whitespace-nowrap ' + (isActive ? "text-blue-700 dark:text-blue-300" : "") + '">' +
+              'Day ' + escapeHtml(row.day) +
+              (isActive ? ' <span class="ml-1.5 text-[10px] uppercase px-1.5 py-0.5 rounded bg-blue-600 text-white">Active</span>' : "") +
+            '</td>' +
+            row.slots.map(function (slot) {
+              return '<td class="py-3.5 px-4 text-slate-700 dark:text-slate-300 whitespace-nowrap">' + escapeHtml(slot) + '</td>';
+            }).join("") +
+          '</tr>'
+        );
+      }).join("");
+    }
+
+    /* ==================== TAB 2: FULL SYLLABUS ==================== */
+    function renderSyllabus() {
+      const evenChips = [
+        "All Even Semesters (II, IV, VI)",
+        "I Year · Sem II",
+        "II Year · Sem IV",
+        "III Year · Sem VI"
+      ];
+      const oddChips = [
+        "I Year · Sem I",
+        "II Year · Sem III",
+        "III Year · Sem V"
+      ];
+      const chips = showOddSemesters ? evenChips.concat(oddChips) : evenChips;
+
+      if (chips.indexOf(syllabusFilter) === -1) {
+        syllabusFilter = "All Even Semesters (II, IV, VI)";
+      }
+
+      const toggleBtn = document.getElementById("toggleOddSemBtn");
+      const toggleDot = document.getElementById("toggleOddSemDot");
+      const toggleLabel = document.getElementById("toggleOddSemLabel");
+      if (toggleBtn && toggleDot && toggleLabel) {
+        toggleBtn.setAttribute("aria-pressed", showOddSemesters ? "true" : "false");
+        toggleDot.className = showOddSemesters
+          ? "w-2.5 h-2.5 rounded-full bg-amber-300 shadow-sm transition"
+          : "w-2.5 h-2.5 rounded-full bg-white/40 transition";
+        toggleLabel.textContent = showOddSemesters
+          ? "Hide Odd Semesters (I, III, V)"
+          : "Show Odd Semesters (I, III, V)";
+      }
+
+      renderPills("syllabusYearBar", chips, syllabusFilter, function (val) {
+        syllabusFilter = val;
+        renderSyllabus();
+      }, true);
+
+      const filtered = syllabusData.filter(function (s) {
+        if (!showOddSemesters && s.parity === "odd") return false;
+        if (syllabusFilter === "All Even Semesters (II, IV, VI)") {
+          return s.parity === "even";
+        }
+        return (s.year + " · " + s.semester) === syllabusFilter;
+      });
+
+      const listEl = document.getElementById("syllabusList");
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="col-span-full rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">No syllabus papers found for this selection.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (s) {
+        const isOdd = s.parity === "odd";
+        const semBadgeCls = isOdd
+          ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+          : "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300";
+        return (
+          '<div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ' + semBadgeCls + '">' + escapeHtml(s.year) + ' &middot; ' + escapeHtml(s.semester) + (isOdd ? ' (Odd)' : ' (Even)') + '</span>' +
+              '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">' + escapeHtml(s.type) + '</span>' +
+            '</div>' +
+            '<h3 class="font-display font-bold text-lg">' + escapeHtml(s.subject) + '</h3>' +
+            '<ul class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">' +
+              s.units.map(function (u) { return '<li>' + escapeHtml(u) + '</li>'; }).join("") +
+            '</ul>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    /* ==================== TAB 3: NOTES ==================== */
+    function renderNotes() {
+      renderPills("notesYearBar", ["All"].concat(years), notesYear, function (val) {
+        notesYear = val;
+        renderNotes();
+      }, true);
+      renderPills("notesFilterBar", ["All"].concat(subjects), notesSubject, function (val) {
+        notesSubject = val;
+        renderNotes();
+      }, false);
+
+      const filtered = notesData.filter(function (n) {
+        return (notesYear === "All" || n.year === notesYear) && (notesSubject === "All" || n.subject === notesSubject);
+      });
+      const list = document.getElementById("notesList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">No notes found for this filter. Click "+ Add Note" to create one.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(function (note) {
+        return (
+          '<div class="accordion-card rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden" data-open="false">' +
+            '<button type="button" class="accordion-toggle w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left">' +
+              '<div class="min-w-0">' +
+                '<div class="flex flex-wrap items-center gap-2 mb-1">' +
+                  '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">' + escapeHtml(note.year) + '</span>' +
+                  '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">' + escapeHtml(note.subject) + '</span>' +
+                '</div>' +
+                '<h3 class="font-display font-bold text-base">' + escapeHtml(note.title) + '</h3>' +
+              '</div>' +
+              '<svg class="chevron w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>' +
+            '</button>' +
+            '<div class="accordion-body"><div>' +
+              '<div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed">' +
+                escapeHtml(note.content) +
+              '</div>' +
+            '</div></div>' +
+          '</div>'
+        );
+      }).join("");
+
+      list.querySelectorAll(".accordion-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const card = btn.closest(".accordion-card");
+          card.dataset.open = card.dataset.open === "true" ? "false" : "true";
+        });
+      });
+    }
+
+    /* ==================== TAB 4: PAST PAPERS ==================== */
+    function renderPapers() {
+      renderPills("papersYearBar", ["All"].concat(years), papersYear, function (val) {
+        papersYear = val;
+        renderPapers();
+      }, true);
+      renderPills("papersFilterBar", ["All"].concat(subjects), papersSubject, function (val) {
+        papersSubject = val;
+        renderPapers();
+      }, false);
+
+      const filtered = papersData.filter(function (p) {
+        return (papersYear === "All" || p.year === papersYear) && (papersSubject === "All" || p.subject === papersSubject);
+      });
+      const list = document.getElementById("papersList");
+      if (!filtered.length) {
+        list.innerHTML = '<div class="col-span-full rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 p-8 text-center text-sm text-slate-500">No past papers found for this filter.</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(function (paper) {
+        return (
+          '<div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">' +
+            '<div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-2 mb-2">' +
+                '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300">' + escapeHtml(paper.year) + ' • ' + escapeHtml(paper.subject) + '</span>' +
+                '<span class="text-xs font-semibold text-slate-500 dark:text-slate-400">' + escapeHtml(paper.examYear) + '</span>' +
+              '</div>' +
+              '<h3 class="font-display font-bold text-base">' + escapeHtml(paper.title) + '</h3>' +
+            '</div>' +
+            '<a href="' + escapeHtml(paper.url) + '" target="_blank" rel="noopener noreferrer" ' +
+              'class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white text-sm font-semibold transition">' +
+              '<span>Open Paper / PDF</span> <span>↗</span>' +
+            '</a>' +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    /* ==================== TAB 5: AI PRACTICE STUDIO ==================== */
+    function setPracticeMode(mode) {
+      const fBtn = document.getElementById("modeFlashcardsBtn");
+      const qBtn = document.getElementById("modeQuizBtn");
+      const fView = document.getElementById("flashcardsView");
+      const qView = document.getElementById("quizView");
+
+      fBtn.className = mode === "flashcards"
+        ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400"
+        : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-400";
+      qBtn.className = mode === "quiz"
+        ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-900 shadow-sm text-blue-600 dark:text-blue-400"
+        : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-400";
+
+      fView.classList.toggle("hidden", mode !== "flashcards");
+      qView.classList.toggle("hidden", mode !== "quiz");
+      if (mode === "flashcards") renderFlashcard();
+      if (mode === "quiz") renderQuiz();
+    }
+
+    function renderFlashcard() {
+      const inner = document.getElementById("flashcardInner");
+      inner.classList.remove("rotate-y-180");
+      const card = currentFlashcards[cardIndex];
+      if (!card) return;
+      document.getElementById("fcSubjectBadge").textContent = card.subject || "Zoology";
+      document.getElementById("fcFront").textContent = card.q;
+      document.getElementById("fcBack").textContent = card.a;
+      document.getElementById("cardCounter").textContent = (cardIndex + 1) + " / " + currentFlashcards.length;
+    }
+
+    function renderQuiz() {
+      const content = document.getElementById("quizContent");
+      const summary = document.getElementById("quizSummary");
+      const feedback = document.getElementById("quizFeedback");
+      const nextBtn = document.getElementById("nextQuizBtn");
+
+      document.getElementById("quizScoreLive").textContent = "Score: " + quizScore;
+
+      if (quizIndex >= currentQuiz.length) {
+        content.classList.add("hidden");
+        summary.classList.remove("hidden");
+        document.getElementById("quizProgress").textContent = "Finished";
+        document.getElementById("quizFinalText").textContent = "You scored " + quizScore + " out of " + currentQuiz.length + "!";
+        return;
+      }
+
+      content.classList.remove("hidden");
+      summary.classList.add("hidden");
+      feedback.classList.add("hidden");
+      nextBtn.classList.add("hidden");
+
+      const current = currentQuiz[quizIndex];
+      document.getElementById("quizProgress").textContent = "Question " + (quizIndex + 1) + " of " + currentQuiz.length;
+      document.getElementById("quizQuestion").textContent = current.q;
+
+      const optionsEl = document.getElementById("quizOptions");
+      optionsEl.innerHTML = current.options.map(function (opt, idx) {
+        return '<button type="button" data-idx="' + idx + '" class="quiz-opt w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-blue-500 text-sm font-medium transition">' + escapeHtml(opt) + '</button>';
+      }).join("");
+
+      optionsEl.querySelectorAll(".quiz-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const picked = Number(btn.dataset.idx);
+          const isCorrect = picked === current.answer;
+          if (isCorrect) quizScore++;
+
+          optionsEl.querySelectorAll(".quiz-opt").forEach(function (b, i) {
+            b.disabled = true;
+            if (i === current.answer) {
+              b.className = "quiz-opt w-full text-left px-4 py-3 rounded-xl border border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-sm font-semibold";
+            } else if (i === picked && !isCorrect) {
+              b.className = "quiz-opt w-full text-left px-4 py-3 rounded-xl border border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 text-sm font-semibold";
+            } else {
+              b.classList.add("opacity-50");
+            }
+          });
+
+          feedback.textContent = (isCorrect ? "Correct! " : "Incorrect. ") + (current.exp || ("Answer: " + current.options[current.answer]));
+          feedback.className = "text-sm font-medium rounded-xl p-3 " + (
+            isCorrect
+              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
+              : "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300"
+          );
+          document.getElementById("quizScoreLive").textContent = "Score: " + quizScore;
+          nextBtn.textContent = quizIndex + 1 === currentQuiz.length ? "See Results →" : "Next Question →";
+          nextBtn.classList.remove("hidden");
+        });
+      });
+    }
+
+    async function generateAIQuiz() {
+      const subject = document.getElementById("aiSubjectSelect").value;
+      const topic = document.getElementById("aiTopicInput").value.trim() || subject;
+      const apiKey = document.getElementById("geminiKeyInput").value.trim();
+      const status = document.getElementById("aiStatus");
+      const btn = document.getElementById("genQuizBtn");
+
+      if (!apiKey) {
+        currentQuiz = offlineQuizzes.slice();
+        quizIndex = 0;
+        quizScore = 0;
+        setPracticeMode("quiz");
+        status.textContent = "Loaded built-in offline MCQs (add a Gemini API key below for custom AI topics).";
+        showToast("Loaded offline practice quiz!");
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = "Generating 3 MCQs with Gemini AI...";
+      try {
+        const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'Generate 3 multiple-choice questions for B.Sc. Zoology on "' + topic + '" (' + subject + '). Return ONLY valid JSON array of objects with keys: q (string), options (array of 4 strings), answer (0-based integer), exp (1-sentence string).' }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        if (!res.ok) throw new Error("API error");
+        const data = await res.json();
+        const rawText = data.candidates[0].content.parts[0].text;
+        const parsed = JSON.parse(rawText);
+        if (Array.isArray(parsed) && parsed.length) {
+          currentQuiz = parsed;
+          quizIndex = 0;
+          quizScore = 0;
+          setPracticeMode("quiz");
+          status.textContent = "Generated " + parsed.length + " AI MCQs on " + topic + "!";
+          showToast("AI Quiz ready!");
+        } else {
+          throw new Error("Invalid format");
+        }
+      } catch (err) {
+        status.textContent = "Offline / invalid key — showing built-in MCQs.";
+        currentQuiz = offlineQuizzes.slice();
+        quizIndex = 0;
+        quizScore = 0;
+        setPracticeMode("quiz");
+        showToast("Using built-in offline quiz.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* ==================== TAB 6: FACULTY ==================== */
+    function renderFaculty() {
+      const grid = document.getElementById("facultyGrid");
+      const avatarGradients = [
+        "from-blue-600 to-teal-500",
+        "from-indigo-600 to-blue-500",
+        "from-teal-600 to-emerald-500",
+        "from-amber-500 to-orange-500",
+        "from-cyan-600 to-blue-500",
+        "from-violet-600 to-indigo-500",
+        "from-rose-500 to-pink-500"
+      ];
+      grid.innerHTML = facultyData.map(function (f, idx) {
+        const initials = getInitials(f.name);
+        const grad = avatarGradients[idx % avatarGradients.length];
+        const avatarHtml = f.photo
+          ? '<img src="' + escapeHtml(f.photo) + '" alt="' + escapeHtml(f.name) + '" class="w-16 h-16 rounded-2xl object-cover shadow-sm shrink-0 border border-slate-200 dark:border-slate-700" />'
+          : '<div class="w-16 h-16 rounded-2xl bg-gradient-to-br ' + grad + ' flex items-center justify-center text-white font-display font-bold text-lg shadow-sm shrink-0">' + escapeHtml(initials) + '</div>';
+
+        const actions = [];
+        if (f.phone) {
+          actions.push('<a href="tel:' + escapeHtml(f.phone) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition"><span>📞</span> ' + escapeHtml(f.phone) + '</a>');
+        }
+        if (f.email) {
+          actions.push('<a href="mailto:' + escapeHtml(f.email) + '" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-600 hover:text-white text-xs font-semibold transition"><span>✉️</span> Email</a>');
+        }
+
+        return (
+          '<div class="rounded-2xl bg-white/90 dark:bg-slate-900/85 backdrop-blur border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">' +
+            '<div class="flex items-start gap-4">' +
+              avatarHtml +
+              '<div class="min-w-0">' +
+                '<h3 class="font-display font-bold text-base leading-snug">' + escapeHtml(f.name) + '</h3>' +
+                '<p class="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-0.5">' + escapeHtml(f.role) + '</p>' +
+                '<p class="text-xs text-slate-600 dark:text-slate-400 mt-1">' + escapeHtml(f.qualifications) + '</p>' +
+              '</div>' +
+            '</div>' +
+            (actions.length ? '<div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">' + actions.join("") + '</div>' : "") +
+          '</div>'
+        );
+      }).join("");
+    }
+
+    /* ==================== ADMIN PANEL ==================== */
+    function renderAdminLists() {
+      document.getElementById("adminTomorrowToggle").checked = Boolean(appSettings.tomorrowWorkingDay);
+      document.getElementById("adminDayOrderSelect").value = String(appSettings.activeDayOrder);
+
+      document.getElementById("adminNoticesList").innerHTML = noticesData.map(function (n) {
+        return (
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="min-w-0"><strong class="truncate block">' + escapeHtml(n.title) + '</strong><span class="text-slate-500">' + escapeHtml(n.date) + ' • ' + escapeHtml(n.tag) + '</span></div>' +
+            '<button type="button" data-del-notice="' + escapeHtml(n.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white font-semibold shrink-0 transition">Delete</button>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.querySelectorAll("[data-del-notice]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-del-notice");
+          noticesData = noticesData.filter(function (n) { return n.id !== id; });
+          saveToStorage(STORAGE_KEYS.notices, noticesData);
+          renderNoticeBoard();
+          renderAdminLists();
+          showToast("Notice deleted.");
+        });
+      });
+
+      document.getElementById("adminFacultyList").innerHTML = facultyData.map(function (f) {
+        return (
+          '<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs">' +
+            '<div class="min-w-0"><strong class="truncate block">' + escapeHtml(f.name) + '</strong><span class="text-slate-500 truncate block">' + escapeHtml(f.role) + '</span></div>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<button type="button" data-edit-fac="' + escapeHtml(f.id) + '" class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white font-semibold transition">Edit</button>' +
+              '<button type="button" data-del-fac="' + escapeHtml(f.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-600 hover:text-white font-semibold transition">Delete</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      document.querySelectorAll("[data-edit-fac]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-edit-fac");
+          const fac = facultyData.find(function (f) { return f.id === id; });
+          if (!fac) return;
+          document.getElementById("afId").value = fac.id;
+          document.getElementById("afName").value = fac.name;
+          document.getElementById("afRole").value = fac.role;
+          document.getElementById("afQual").value = fac.qualifications;
+          document.getElementById("afPhone").value = fac.phone || "";
+          document.getElementById("afEmail").value = fac.email || "";
+          document.getElementById("afPhotoUrl").value = fac.photo && fac.photo.indexOf("data:") !== 0 ? fac.photo : "";
+          uploadedPhotoBase64 = fac.photo && fac.photo.indexOf("data:") === 0 ? fac.photo : "";
+          document.getElementById("afSubmitBtn").textContent = "Update Faculty";
+          document.getElementById("afResetBtn").classList.remove("hidden");
+        });
+      });
+
+      document.querySelectorAll("[data-del-fac]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-del-fac");
+          facultyData = facultyData.filter(function (f) { return f.id !== id; });
+          saveToStorage(STORAGE_KEYS.faculty, facultyData);
+          renderFaculty();
+          renderAdminLists();
+          showToast("Faculty member removed.");
+        });
+      });
+    }
+
+    function resetFacultyForm() {
+      document.getElementById("adminFacultyForm").reset();
+      document.getElementById("afId").value = "";
+      uploadedPhotoBase64 = "";
+      document.getElementById("afSubmitBtn").textContent = "Save Faculty";
+      document.getElementById("afResetBtn").classList.add("hidden");
+    }
+
+    /* ==================== INIT MODALS & LISTENERS ==================== */
+    function initAll() {
+      initTheme();
+
+      const subOptions = subjects.map(function (s) {
+        return '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>';
+      }).join("");
+      document.getElementById("noteSubjectInput").innerHTML = subOptions;
+      document.getElementById("paperSubjectInput").innerHTML = subOptions;
+      document.getElementById("aiSubjectSelect").innerHTML = subOptions;
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.dataset.tab);
+        });
+      });
+
+      document.getElementById("classSelector").addEventListener("change", function (e) {
+        selectedClass = e.target.value;
+        renderTimetable();
+      });
+      document.getElementById("dayOrderSelector").addEventListener("change", function (e) {
+        appSettings.activeDayOrder = e.target.value;
+        saveToStorage(STORAGE_KEYS.settings, appSettings);
+        renderNoticeBoard();
+      });
+
+      document.getElementById("toggleOddSemBtn").addEventListener("click", function () {
+        showOddSemesters = !showOddSemesters;
+        if (!showOddSemesters && (syllabusFilter.indexOf("Sem I") !== -1 || syllabusFilter === "II Year · Sem III" || syllabusFilter === "III Year · Sem V")) {
+          syllabusFilter = "All Even Semesters (II, IV, VI)";
+        }
+        renderSyllabus();
+        showToast(showOddSemesters ? "Odd Semesters (I, III, V) shown." : "Showing active Even Semesters only.");
+      });
+
+      const noteModal = document.getElementById("noteModal");
+      function closeNoteModal() { noteModal.classList.add("hidden"); noteModal.classList.remove("flex"); }
+      document.getElementById("openNoteModalBtn").addEventListener("click", function () { noteModal.classList.remove("hidden"); noteModal.classList.add("flex"); });
+      document.getElementById("closeNoteModal").addEventListener("click", closeNoteModal);
+      document.getElementById("cancelNoteBtn").addEventListener("click", closeNoteModal);
+      document.getElementById("addNoteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        notesData.unshift({
+          id: "n" + Date.now(),
+          year: document.getElementById("noteYearInput").value,
+          subject: document.getElementById("noteSubjectInput").value,
+          title: document.getElementById("noteTitleInput").value.trim(),
+          content: document.getElementById("noteContentInput").value.trim()
+        });
+        saveToStorage(STORAGE_KEYS.notes, notesData);
+        notesYear = "All";
+        notesSubject = "All";
+        renderNotes();
+        e.target.reset();
+        closeNoteModal();
+        showToast("Note saved locally!");
+      });
+
+      const paperModal = document.getElementById("paperModal");
+      function closePaperModal() { paperModal.classList.add("hidden"); paperModal.classList.remove("flex"); }
+      document.getElementById("openPaperModalBtn").addEventListener("click", function () { paperModal.classList.remove("hidden"); paperModal.classList.add("flex"); });
+      document.getElementById("closePaperModal").addEventListener("click", closePaperModal);
+      document.getElementById("cancelPaperBtn").addEventListener("click", closePaperModal);
+      document.getElementById("addPaperForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        papersData.unshift({
+          id: "p" + Date.now(),
+          year: document.getElementById("paperYearSelect").value,
+          subject: document.getElementById("paperSubjectInput").value,
+          examYear: document.getElementById("paperYearInput").value.trim(),
+          title: document.getElementById("paperTitleInput").value.trim(),
+          url: document.getElementById("paperUrlInput").value.trim()
+        });
+        saveToStorage(STORAGE_KEYS.papers, papersData);
+        papersYear = "All";
+        papersSubject = "All";
+        renderPapers();
+        e.target.reset();
+        closePaperModal();
+        showToast("Past paper saved locally!");
+      });
+
+      document.getElementById("modeFlashcardsBtn").addEventListener("click", function () { setPracticeMode("flashcards"); });
+      document.getElementById("modeQuizBtn").addEventListener("click", function () { setPracticeMode("quiz"); });
+      document.getElementById("genQuizBtn").addEventListener("click", generateAIQuiz);
+      document.getElementById("flashcardInner").addEventListener("click", function () {
+        this.classList.toggle("rotate-y-180");
+      });
+      document.getElementById("prevCardBtn").addEventListener("click", function () {
+        cardIndex = (cardIndex - 1 + currentFlashcards.length) % currentFlashcards.length;
+        renderFlashcard();
+      });
+      document.getElementById("nextCardBtn").addEventListener("click", function () {
+        cardIndex = (cardIndex + 1) % currentFlashcards.length;
+        renderFlashcard();
+      });
+      document.getElementById("nextQuizBtn").addEventListener("click", function () {
+        quizIndex++;
+        renderQuiz();
+      });
+      document.getElementById("retryQuizBtn").addEventListener("click", function () {
+        quizIndex = 0;
+        quizScore = 0;
+        renderQuiz();
+      });
+      document.getElementById("resetQuizBtn").addEventListener("click", function () {
+        quizIndex = 0;
+        quizScore = 0;
+        renderQuiz();
+      });
+
+      const adminModal = document.getElementById("adminModal");
+      function closeAdminModal() { adminModal.classList.add("hidden"); adminModal.classList.remove("flex"); }
+      document.getElementById("openAdminBtn").addEventListener("click", function () {
+        adminModal.classList.remove("hidden");
+        adminModal.classList.add("flex");
+        document.getElementById("adminPinError").classList.add("hidden");
+        if (adminUnlocked) {
+          document.getElementById("adminLockScreen").classList.add("hidden");
+          document.getElementById("adminControls").classList.remove("hidden");
+          renderAdminLists();
+        } else {
+          document.getElementById("adminLockScreen").classList.remove("hidden");
+          document.getElementById("adminControls").classList.add("hidden");
+        }
+      });
+      document.getElementById("closeAdminModal").addEventListener("click", closeAdminModal);
+      document.getElementById("adminLockBtn").addEventListener("click", function () {
+        adminUnlocked = false;
+        document.getElementById("adminControls").classList.add("hidden");
+        document.getElementById("adminLockScreen").classList.remove("hidden");
+        document.getElementById("adminPinInput").value = "";
+        showToast("Admin Panel locked.");
+      });
+
+      document.getElementById("adminPinForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const entered = document.getElementById("adminPinInput").value.trim();
+        if (entered === ADMIN_PIN) {
+          adminUnlocked = true;
+          document.getElementById("adminPinError").classList.add("hidden");
+          document.getElementById("adminLockScreen").classList.add("hidden");
+          document.getElementById("adminControls").classList.remove("hidden");
+          renderAdminLists();
+          showToast("Admin Panel unlocked!");
+        } else {
+          document.getElementById("adminPinError").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("saveWorkingDayBtn").addEventListener("click", function () {
+        appSettings.tomorrowWorkingDay = document.getElementById("adminTomorrowToggle").checked;
+        appSettings.activeDayOrder = document.getElementById("adminDayOrderSelect").value;
+        saveToStorage(STORAGE_KEYS.settings, appSettings);
+        renderNoticeBoard();
+        showToast("Working Day & Day Order updated!");
+      });
+
+      document.getElementById("adminNoticeForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        noticesData.unshift({
+          id: "nt" + Date.now(),
+          title: document.getElementById("anTitle").value.trim(),
+          date: document.getElementById("anDate").value.trim(),
+          tag: document.getElementById("anTag").value,
+          body: document.getElementById("anBody").value.trim()
+        });
+        saveToStorage(STORAGE_KEYS.notices, noticesData);
+        renderNoticeBoard();
+        renderAdminLists();
+        e.target.reset();
+        showToast("Notice published!");
+      });
+
+      document.getElementById("afPhotoFile").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          uploadedPhotoBase64 = ev.target.result;
+          showToast("Photo ready — click Save Faculty.");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("adminFacultyForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const editId = document.getElementById("afId").value;
+        const photoUrl = document.getElementById("afPhotoUrl").value.trim();
+        const finalPhoto = uploadedPhotoBase64 || photoUrl;
+        const payload = {
+          id: editId || ("f" + Date.now()),
+          name: document.getElementById("afName").value.trim(),
+          role: document.getElementById("afRole").value.trim(),
+          qualifications: document.getElementById("afQual").value.trim(),
+          phone: document.getElementById("afPhone").value.trim(),
+          email: document.getElementById("afEmail").value.trim(),
+          photo: finalPhoto
+        };
+        if (editId) {
+          facultyData = facultyData.map(function (f) { return f.id === editId ? payload : f; });
+          showToast("Faculty updated!");
+        } else {
+          facultyData.push(payload);
+          showToast("Faculty member added!");
+        }
+        saveToStorage(STORAGE_KEYS.faculty, facultyData);
+        renderFaculty();
+        renderAdminLists();
+        resetFacultyForm();
+      });
+      document.getElementById("afResetBtn").addEventListener("click", resetFacultyForm);
+
+      setTab("notices");
+      renderNoticeBoard();
+      renderSyllabus();
+      renderNotes();
+      renderPapers();
+      renderFaculty();
+      setPracticeMode("flashcards");
+    }
+
+    window.addEventListener("DOMContentLoaded", initAll);
+  </script>
+</body>
+</html>
